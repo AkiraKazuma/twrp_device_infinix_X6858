@@ -5,5 +5,5 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-soong_namespace {
-}
+// no soong_namespace: keep modules in the root namespace so
+// system/core/init can see libinit_Infinix-X6858
