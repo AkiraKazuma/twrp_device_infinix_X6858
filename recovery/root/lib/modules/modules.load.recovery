@@ -203,6 +203,7 @@ tkv_recovery.ko
 tran_rhi.ko
 adaptive-ts.ko
 focaltech_ft3683g.ko
+gt9916_common.ko
 transsion_tranlog.ko
 tran_fp.ko
 tran_perf_util.ko
