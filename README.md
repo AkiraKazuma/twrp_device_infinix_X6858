@@ -60,3 +60,15 @@ artifact to flash is `out/target/product/X6858/vendor_boot.img`; with
   their original licenses).
 - Stock firmware: `X6858-15.1.2.165SP05(OP001PF001AZ)`, MT6789, A/B, dynamic
   partitions, UFS.
+
+## AVB in the first-stage fstab
+
+`recovery/root/first_stage_ramdisk/fstab.mt6789` carries no `avb*` flags
+(`avb`, `avb=vbmeta_system`, `avb_keys=`). Reason: this tree is also used as the
+vendor_boot for AOSP-style ROMs (e.g. Nothing OS / ported ROMs) whose images are
+not signed against the stock Transsion vbmeta. With a locked / green-state
+bootloader (`ro.boot.verifiedbootstate=green`), libfs_avb does not apply
+ALLOW_VERIFICATION_ERROR, so the verification failure aborts first-stage init
+(exit 127, kernel panic "Attempted to kill init"). Dropping the flags lets
+first-stage mount the logical partitions regardless of boot state, which is what
+TWRP already needs anyway.
