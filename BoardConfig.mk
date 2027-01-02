@@ -147,6 +147,8 @@ TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_USE_FSCRYPT_POLICY := 2
 TW_FORCE_KEYMASTER_VER := true
+# Match keymaster_ver in system.prop when OrangeFox enforces the version.
+OF_DEFAULT_KEYMASTER_VERSION := 4.1
 
 # Security patch / version hack for TWRP minimal manifest
 PLATFORM_SECURITY_PATCH := 2099-12-31
